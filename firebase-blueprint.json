@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "user": {
+      "title": "User Profile",
+      "description": "Main user account information and settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "balance": { "type": "number", "description": "Current balance in KGS" },
+        "phoneNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "balance"]
+    },
+    "transaction": {
+      "title": "Wallet Transaction",
+      "description": "History of financial operations",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["deposit", "payment", "transfer"] },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "amount", "type", "timestamp"]
+    },
+    "tundukDocument": {
+      "title": "Tunduk Digital Document",
+      "description": "Virtual copies of government ID, driver licenses, etc.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "docType": { "type": "string", "enum": ["ID_CARD", "DRIVERS_LICENSE", "TECH_PASSPORT"] },
+        "docNumber": { "type": "string" },
+        "content": { "type": "object" },
+        "verified": { "type": "boolean" },
+        "expiresAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "docType", "docNumber"]
+    },
+    "booking": {
+      "title": "Transport Booking",
+      "description": "Inter-city transport reservation",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "mode": { "type": "string", "enum": ["taxi", "bus", "plane"] },
+        "price": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "completed", "cancelled"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "from", "to", "mode", "price"]
+    },
+    "marketItem": {
+      "title": "Market Product",
+      "description": "Local products available for purchase",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "location": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["name", "price"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "Top-level user profiles"
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": "transaction",
+      "description": "User specific wallet history"
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": "tundukDocument",
+      "description": "Digital government documents"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "booking",
+      "description": "Global transport booking registry"
+    },
+    "/market": {
+      "schema": "marketItem",
+      "description": "Public catalog of products"
+    }
+  }
+}

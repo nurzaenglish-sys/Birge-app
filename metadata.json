@@ -1,0 +1,6 @@
+{
+  "name": "BIRGE",
+  "description": "Кыргызстандын улуттук супер-аппы: Түндүк мамлекеттик кызматтары, Мекендин өндүрүшү (маркетплейс), ELQR төлөмдөрү жана Жол-Кире хабы.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}
